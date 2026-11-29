@@ -1,264 +1,310 @@
+<!doctype html>
+<html lang="cs">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Monolyth Sen</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Monolyth: Sen, a spaceship that takes off and lands vertically on rockets under its hull. Concept study, 2026.">
+<link rel="icon" href="logo/monolyth-ikona.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Michroma&display=swap">
 <style>
-/* Layout: a launch film on one long black page. Full-bleed footage and renders with the words pinned bottom-left,
-   quiet black bands between them for the numbers. Monochrome on purpose: the only colour comes from the ship's own fire. */
+/* Monolyth, verze 2 (29. 11. 2026): filmová úvodní smyčka, obří široké nadpisy ve dvou posunutých řádcích,
+   střídání světlých a černých sekcí, obraz vlevo a text vpravo, plovoucí lišta s názvem sekce dole.
+   Jen černá, bílá a šedá; barvu přináší jen oheň lodi. */
 :root {
-  --bg: #000000;
-  --band: #08090b;
-  --fg: #ffffff;
-  --text: #d3d8df;
-  --muted: #868d97;
-  --line: rgba(255, 255, 255, 0.16);
-  --line-strong: rgba(255, 255, 255, 0.85);
-  --scrim: rgba(0, 0, 0, 0.88);
+  --ink: #050506;
+  --ink-2: #0d0e10;
+  --paper: #efefec;
+  --paper-2: #e4e4e0;
+  --white: #ffffff;
   --display: 'Michroma', 'Eurostile', 'Microgramma', Verdana, sans-serif;
   --body: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
+  --gut: max(16px, env(safe-area-inset-left, 0px));
   color-scheme: dark;
 }
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { background: var(--bg); color: var(--text); font-family: var(--body); font-size: 18px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+@media (min-width: 760px) { :root { --gut: max(48px, env(safe-area-inset-left, 0px)); } }
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--ink); color: #d4d8de; font: 400 18px/1.6 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
 ol, ul { padding: 0; list-style: none; }
 a { color: inherit; }
 img, video { max-width: 100%; display: block; }
-:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
-
-/* language: Czech is the default; the English twin of every text sits beside it */
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 :root:not([data-lang="en"]) [lang="en"] { display: none !important; }
 :root[data-lang="en"] [lang="cs"] { display: none !important; }
 
-.wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-@media (min-width: 760px) { .wrap { padding-left: max(56px, env(safe-area-inset-left, 0px)); padding-right: max(56px, env(safe-area-inset-right, 0px)); } }
+/* themes: every section is either ink (black) or paper (light) */
+.ink { --bg: var(--ink); --bg-2: var(--ink-2); --fg: #ffffff; --text: #c9ced5; --muted: #858c96; --line: rgba(255,255,255,.15); --line-strong: rgba(255,255,255,.8); background: var(--bg); color: var(--text); }
+.paper { --bg: var(--paper); --bg-2: var(--paper-2); --fg: #0a0a0b; --text: #2f3237; --muted: #6c7078; --line: rgba(0,0,0,.14); --line-strong: rgba(0,0,0,.8); background: var(--bg); color: var(--text); color-scheme: light; }
+
+.wrap { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--gut); }
 
 /* type */
-.eyebrow { font: 600 13px/1.4 var(--body); letter-spacing: 0.32em; text-transform: uppercase; color: var(--muted); }
-h1 { font: 400 clamp(72px, 11.5vw, 172px)/0.95 var(--display); letter-spacing: 0.1em; color: var(--fg); margin-left: -0.04em; }
-h2 { font: 400 clamp(28px, 4.4vw, 58px)/1.14 var(--display); letter-spacing: 0.03em; text-transform: uppercase; color: var(--fg); text-wrap: balance; }
-h3 { font: 600 15px/1.35 var(--body); letter-spacing: 0.24em; text-transform: uppercase; color: var(--fg); }
-.lede { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.6; color: var(--text); max-width: 34em; }
-.small { font-size: 14px; color: var(--muted); line-height: 1.5; }
+.kicker { font: 600 12px/1.4 var(--body); letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
+.crumb { font: 600 12px/1.4 var(--body); letter-spacing: .3em; text-transform: uppercase; color: rgba(255,255,255,.8); }
+.crumb a { text-decoration: none; }
+.mega { font: 400 clamp(38px, 6.9vw, 112px)/1.06 var(--display); letter-spacing: .07em; text-transform: uppercase; color: #fff; }
+.mega span.l, .big span.l { display: block; }
+.mega .l2 { padding-left: clamp(36px, 15vw, 260px); }
+.big { font: 400 clamp(24px, 6vw, 92px)/1.08 var(--display); letter-spacing: .07em; text-transform: uppercase; color: var(--fg); overflow-wrap: anywhere; }
+.big .l2 { padding-left: clamp(28px, 11vw, 200px); }
+h3 { font: 600 15px/1.35 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--fg); }
+.lede { font: 500 clamp(19px, 1.7vw, 24px)/1.45 var(--body); color: var(--fg); max-width: 32em; }
+.body p { max-width: 36em; }
+.body { display: flex; flex-direction: column; gap: 20px; }
+.small { font-size: 14px; line-height: 1.5; color: var(--muted); }
 .num { font-family: var(--display); font-variant-numeric: tabular-nums; color: var(--fg); }
 
-/* buttons: hollow, fill on hover */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 30px; border: 2px solid var(--line-strong); color: var(--fg); background: transparent; font: 600 13px/1 var(--body); letter-spacing: 0.26em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 0.25s, color 0.25s; }
-.btn:hover, .btn:focus-visible { background: var(--fg); color: var(--bg); }
-.btn svg { width: 12px; height: 12px; fill: currentColor; }
+/* buttons */
+.btn { display: inline-flex; align-items: center; gap: 12px; min-height: 50px; padding: 0 26px; border: 1px solid var(--line-strong, #fff); background: transparent; color: var(--fg, #fff); font: 600 12px/1 var(--body); letter-spacing: .26em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color .25s, color .25s; }
+.btn:hover, .btn:focus-visible { background: var(--fg, #fff); color: var(--bg, #000); }
+.btn.solid { background: #fff; color: #000; border-color: #fff; }
+.btn.solid:hover, .btn.solid:focus-visible { background: transparent; color: #fff; }
+.btn svg { width: 11px; height: 11px; fill: currentColor; }
 
-/* header */
-.top { position: fixed; inset: 0 0 auto; z-index: 20; padding-top: env(safe-area-inset-top, 0px); transition: background-color 0.3s; }
-.top.solid { background: var(--bg); border-bottom: 1px solid var(--line); }
-.top-in { display: flex; align-items: center; gap: 32px; min-height: 76px; }
-.brand { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: var(--fg); }
-.brand svg { width: 34px; height: 34px; flex: none; }
-.brand span { font: 400 17px/1 var(--display); letter-spacing: 0.34em; }
-.nav { display: flex; gap: 30px; margin-left: auto; }
-.nav a, .menu a { font: 600 13px/1 var(--body); letter-spacing: 0.24em; text-transform: uppercase; text-decoration: none; color: var(--fg); padding-block: 8px; border-bottom: 1px solid transparent; }
-.nav a:hover { border-bottom-color: var(--fg); }
-.lang { display: flex; align-items: center; gap: 4px; font: 600 13px/1 var(--body); letter-spacing: 0.2em; color: var(--muted); }
-.lang button, .units button { background: none; border: 0; color: var(--muted); font: inherit; letter-spacing: inherit; padding: 8px 6px; cursor: pointer; }
-.lang button[aria-pressed="true"], .units button[aria-pressed="true"] { color: var(--fg); }
-.menu-btn { display: none; align-items: center; background: none; border: 0; color: var(--fg); padding: 8px 0 8px 4px; cursor: pointer; }
-.menu { border-top: 1px solid var(--line); background: var(--bg); }
-.menu .wrap { display: flex; flex-direction: column; gap: 4px; padding-block: 16px 28px; }
-.menu a { padding-block: 14px; border-bottom: 1px solid var(--line); }
-@media (max-width: 1020px) { .nav { display: none; } .menu-btn { display: inline-flex; } .lang { margin-left: auto; } }
-@media (max-width: 480px) { .top-in { gap: 12px; min-height: 64px; } .brand { gap: 10px; } .brand svg { width: 28px; height: 28px; } .brand span { font-size: 13px; letter-spacing: 0.24em; } }
-@media (min-width: 1021px) { .menu { display: none; } }
+/* top bar */
+.top { position: fixed; inset: 0 0 auto; z-index: 30; padding-top: env(safe-area-inset-top, 0px); transition: background-color .3s, transform .35s; }
+.top.solid { background: rgba(5,5,6,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.top-in { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 72px; }
+.top-left { display: flex; gap: 26px; }
+.top-left a { font: 600 12px/1 var(--body); letter-spacing: .22em; text-transform: uppercase; text-decoration: none; color: rgba(255,255,255,.82); padding-block: 8px; }
+.top-left a:hover { color: #fff; }
+.brand { display: inline-flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
+.brand svg { width: 30px; height: 30px; }
+.brand span { font: 400 16px/1 var(--display); letter-spacing: .36em; }
+.lang { justify-self: end; display: flex; align-items: center; gap: 2px; font: 600 12px/1 var(--body); letter-spacing: .2em; color: rgba(255,255,255,.5); }
+.lang button { background: none; border: 0; color: rgba(255,255,255,.55); font: inherit; letter-spacing: inherit; padding: 8px 6px; cursor: pointer; }
+.lang button[aria-pressed="true"] { color: #fff; }
+@media (max-width: 860px) { .top-left { display: none; } .top-in { grid-template-columns: auto 1fr; } .lang { grid-column: 2; } .brand { grid-column: 1; grid-row: 1; } }
+@media (max-width: 420px) { .brand span { font-size: 13px; letter-spacing: .26em; } .brand svg { width: 26px; height: 26px; } }
 
-/* full-bleed scenes */
-.scene { position: relative; display: flex; align-items: flex-end; min-height: max(620px, 100vh); min-height: max(620px, 100svh); overflow: hidden; background: var(--bg); }
+/* hero */
+.hero { position: relative; min-height: max(640px, 100vh); min-height: max(640px, 100svh); display: flex; align-items: flex-end; overflow: hidden; background: #000; color: #fff; }
+.hero video, .hero .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 26%), linear-gradient(0deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.45) 40%, rgba(0,0,0,.05) 70%), linear-gradient(90deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 60%); }
+.hero .wrap { position: relative; z-index: 1; padding-top: clamp(112px, 15vh, 150px); padding-bottom: clamp(40px, 7vh, 80px); display: flex; flex-direction: column; }
+.hero { align-items: stretch; }
+@media (max-width: 760px) { .hero .shade { background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 22%), linear-gradient(0deg, rgba(0,0,0,.94) 0%, rgba(0,0,0,.72) 46%, rgba(0,0,0,.12) 74%); } }
+.hero .crumb { margin-bottom: clamp(18px, 3.6vh, 36px); }
+.hero-low { display: grid; gap: 28px; align-items: end; margin-top: auto; padding-top: 40px; }
+@media (min-width: 1020px) { .hero-low { grid-template-columns: minmax(0, 30em) 1fr; } }
+.hero-copy { display: flex; flex-direction: column; gap: 22px; font-size: 18px; color: rgba(255,255,255,.86); }
+.hero-copy p { max-width: 30em; }
+.jump { display: flex; flex-direction: column; gap: 0; justify-self: end; min-width: min(100%, 300px); }
+.jump a { display: flex; justify-content: space-between; gap: 24px; padding-block: 12px; border-top: 1px solid rgba(255,255,255,.22); font: 600 12px/1.3 var(--body); letter-spacing: .24em; text-transform: uppercase; text-decoration: none; color: rgba(255,255,255,.86); }
+.jump a:last-child { border-bottom: 1px solid rgba(255,255,255,.22); }
+.jump a:hover { color: #fff; }
+.jump a b { font: 400 11px/1.3 var(--display); letter-spacing: .1em; color: rgba(255,255,255,.5); }
+@media (max-width: 1019px) { .jump { justify-self: stretch; } }
+.status { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; border: 1px solid rgba(255,255,255,.6); padding: 8px 12px; font: 600 11px/1.3 var(--body); letter-spacing: .28em; text-transform: uppercase; color: #fff; }
+.status i { width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: blink 2.4s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+
+/* sections */
+.sec { padding-block: clamp(88px, 12vw, 170px); scroll-margin-top: 40px; }
+.sec-head { display: grid; gap: 22px; margin-bottom: clamp(48px, 7vw, 96px); }
+@media (min-width: 1020px) { .sec-head { grid-template-columns: 200px minmax(0, 1fr); align-items: start; } .sec-head .kicker { padding-top: 1.1em; } }
+.split { display: grid; gap: 40px; align-items: start; }
+@media (min-width: 1020px) { .split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(48px, 6vw, 110px); } .split.flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .split.flip > :first-child { order: 2; } }
+.media-box img, .media-box video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--bg-2); }
+.media-box.wide img, .media-box.wide video { aspect-ratio: 16 / 9; }
+.media-box figcaption { margin-top: 12px; }
+.media-box.pano { margin-bottom: clamp(40px, 5vw, 72px); }
+.media-box.pano img { aspect-ratio: 21 / 9; object-position: 50% 64%; }
+@media (max-width: 760px) { .media-box.pano img { aspect-ratio: 16 / 9; } }
+
+/* galerie: víc pohledů na loď vedle sebe */
+.gal { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(44px, 5.5vw, 80px); }
+@media (min-width: 860px) { .gal { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
+.gal img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--bg-2); }
+.gal figcaption { margin-top: 10px; }
+.cards.gap { margin-top: clamp(48px, 6vw, 88px); }
+@media (min-width: 1020px) { .split .body { padding-top: 8px; } }
+
+/* full-bleed scene */
+.scene { position: relative; min-height: max(600px, 92vh); display: flex; align-items: flex-end; overflow: hidden; background: #000; color: #fff; }
 .scene .media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.scene .shade { position: absolute; inset: 0; background: linear-gradient(0deg, var(--scrim) 0%, rgba(0, 0, 0, 0.42) 42%, rgba(0, 0, 0, 0) 72%), linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 58%); }
-.scene .wrap { position: relative; z-index: 1; padding-block: 140px clamp(64px, 11vh, 128px); }
-.copy { display: flex; flex-direction: column; gap: 22px; max-width: 760px; min-width: 0; }
-.ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; }
-.status { display: inline-flex; align-items: center; gap: 12px; font: 600 12px/1.4 var(--body); letter-spacing: 0.3em; text-transform: uppercase; color: var(--fg); border: 1px solid var(--line-strong); padding: 9px 14px; align-self: flex-start; }
-.status i { width: 7px; height: 7px; border-radius: 50%; background: var(--fg); animation: blink 2.4s ease-in-out infinite; }
-@keyframes blink { 50% { opacity: 0.25; } }
-.tagline { font: 400 clamp(16px, 1.75vw, 24px)/1.45 var(--display); letter-spacing: 0.06em; max-width: 30em; text-transform: uppercase; color: var(--fg); }
-.scroll-cue { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); bottom: 28px; z-index: 1; font: 600 11px/1 var(--body); letter-spacing: 0.3em; color: var(--muted); writing-mode: vertical-rl; text-transform: uppercase; }
-@media (max-width: 760px) { .scroll-cue { display: none; } }
+.scene .shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.4) 45%, rgba(0,0,0,0) 75%); }
+.scene .wrap { position: relative; z-index: 1; padding-block: 140px clamp(56px, 10vh, 120px); display: grid; gap: 30px; }
+.scene .lede { color: #fff; }
+.scene .big { color: #fff; }
+.scene .kicker { color: rgba(255,255,255,.7); }
 
-/* black bands */
-.band { background: var(--bg); padding-block: clamp(80px, 12vw, 150px); }
-.band.alt { background: var(--band); }
-.head { display: flex; flex-direction: column; gap: 18px; max-width: 900px; margin-bottom: clamp(44px, 6vw, 72px); }
-
-/* numbers band */
-.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 24px; }
+/* numbers row */
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
 @media (min-width: 640px) { .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1180px) { .stats { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-.stat { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line); padding-top: 22px; min-width: 0; }
-.stat .num { font-size: clamp(34px, 4vw, 54px); line-height: 1; white-space: nowrap; }
-.stat .num small, .fig .num small { font: 600 0.42em/1 var(--body); letter-spacing: 0.06em; color: var(--muted); margin-left: 0.3em; }
-.stat p:last-child { font: 600 12px/1.45 var(--body); letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+.stat { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--line); padding-top: 22px; min-width: 0; }
+.stat .num { font-size: clamp(32px, 3.8vw, 52px); line-height: 1; white-space: nowrap; }
+.num small { font: 600 .4em/1 var(--body); letter-spacing: .06em; color: var(--muted); margin-left: .3em; }
+.stat p:last-child { font: 600 11px/1.45 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
 
-/* vehicle overview */
-.units { display: inline-flex; align-items: center; gap: 2px; font: 600 13px/1 var(--body); letter-spacing: 0.22em; text-transform: uppercase; border: 1px solid var(--line); padding: 2px 8px; align-self: flex-start; }
-.veh { display: grid; gap: 48px; align-items: center; }
-@media (min-width: 1020px) { .veh { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 72px; } }
-.specs { display: flex; flex-direction: column; min-width: 0; }
-.specs div { display: flex; justify-content: space-between; gap: 24px; padding-block: 17px; border-bottom: 1px solid var(--line); }
+/* specs */
+.units { display: inline-flex; align-items: center; gap: 2px; font: 600 12px/1 var(--body); letter-spacing: .22em; text-transform: uppercase; border: 1px solid var(--line); padding: 2px 8px; align-self: flex-start; color: var(--muted); }
+.units button { background: none; border: 0; font: inherit; letter-spacing: inherit; color: var(--muted); padding: 8px 6px; cursor: pointer; }
+.units button[aria-pressed="true"] { color: var(--fg); }
+.specs { display: flex; flex-direction: column; }
+.specs div { display: flex; justify-content: space-between; gap: 20px; padding-block: 15px; border-bottom: 1px solid var(--line); }
 .specs div:first-child { border-top: 1px solid var(--line); }
-.specs dt { font: 600 13px/1.4 var(--body); letter-spacing: 0.2em; text-transform: uppercase; color: var(--fg); }
-.specs dd { font: 500 17px/1.4 var(--body); color: var(--text); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.veh figure img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.veh figcaption { margin-top: 12px; }
+.specs dt { font: 600 12px/1.4 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--fg); }
+.specs dd { font: 500 17px/1.4 var(--body); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text); }
 
 /* flight profile */
-.profile { width: 100%; overflow-x: auto; }
-.profile svg { width: 100%; min-width: 640px; height: auto; display: block; }
-.profile text { font-family: var(--body); font-weight: 600; letter-spacing: 0.18em; fill: var(--muted); }
-.profile .pt { fill: var(--bg); stroke: var(--fg); stroke-width: 2; }
-.profile .pn { fill: var(--fg); font-family: var(--display); font-weight: 400; letter-spacing: 0.06em; }
-.phases { display: grid; gap: 0; margin-top: 40px; counter-reset: ph; }
-.phases li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 4px 16px; padding-block: 18px; border-top: 1px solid var(--line); }
-.phases .n { grid-row: span 2; font: 400 18px/1.4 var(--display); color: var(--fg); }
-.phases h3 { font-size: 14px; }
-.phases p { font-size: 16px; line-height: 1.5; color: var(--text); }
-@media (min-width: 1180px) {
-  .phases { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0 22px; }
-  .phases li { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px; }
-  .phases .n { grid-row: auto; }
-}
+.profile { width: 100%; overflow-x: auto; margin-bottom: 48px; }
+.profile svg { width: 100%; min-width: 640px; height: auto; display: block; color: var(--fg); }
+.profile text { font-family: var(--body); font-weight: 600; letter-spacing: .18em; fill: var(--muted); }
+.profile .pt { fill: var(--bg); stroke: currentColor; stroke-width: 2; }
+.profile .pn { fill: var(--fg); font-family: var(--display); font-weight: 400; letter-spacing: .06em; }
+.profile .g { stroke: var(--line); }
+.phases { display: grid; counter-reset: ph; }
+.phases li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 4px 16px; padding-block: 18px; border-top: 1px solid var(--line); }
+.phases .n { grid-row: span 2; font: 400 16px/1.5 var(--display); color: var(--fg); }
+.phases h3 { font-size: 13px; }
+.phases p { font-size: 16px; line-height: 1.5; }
+@media (min-width: 1180px) { .phases { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0 22px; } .phases li { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px; border-top-width: 2px; } .phases .n { grid-row: auto; } }
 
-/* four technologies */
-.grid4 { display: grid; gap: 48px 40px; }
-@media (min-width: 760px) { .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1180px) { .grid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.item { display: flex; flex-direction: column; gap: 14px; border-top: 1px solid var(--line-strong); padding-top: 24px; min-width: 0; }
-.item p { font-size: 16px; line-height: 1.6; }
+/* numbered cards */
+.cards { display: grid; gap: 0; border-top: 1px solid var(--line-strong); }
+@media (min-width: 760px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1180px) { .cards.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .cards.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.card { display: flex; flex-direction: column; gap: 16px; padding: 28px 28px 36px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+@media (min-width: 760px) { .card { padding: 32px 32px 40px; border-right: 1px solid var(--line); } .card:first-child { padding-left: 0; } }
+.card .no { font: 400 13px/1 var(--display); letter-spacing: .1em; color: var(--muted); }
+.card p { font-size: 16px; line-height: 1.6; }
 
 /* failure table */
-.table-box { overflow-x: auto; }
+.table-box { overflow-x: auto; margin-top: clamp(56px, 7vw, 96px); }
 table.fail { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
-.fail th { text-align: left; font: 600 12px/1.4 var(--body); letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); padding: 0 24px 16px 0; border-bottom: 1px solid var(--line-strong); }
-.fail td { padding: 20px 24px 20px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--text); }
-.fail td:first-child { color: var(--fg); font-weight: 600; }
-.fail td:last-child { color: var(--fg); }
+.fail th { text-align: left; font: 600 11px/1.4 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); padding: 0 24px 16px 0; border-bottom: 1px solid var(--line-strong); }
+.fail td { padding: 20px 24px 20px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.fail td:first-child, .fail td:last-child { color: var(--fg); }
+.fail td:first-child { font-weight: 600; }
 
 /* checked numbers */
 .figs { display: grid; gap: 56px 40px; }
 @media (min-width: 640px) { .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1020px) { .figs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.fig { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.fig .num { font-size: clamp(44px, 5.4vw, 76px); line-height: 1; white-space: nowrap; }
+.fig { display: flex; flex-direction: column; gap: 14px; border-top: 1px solid var(--line); padding-top: 24px; min-width: 0; }
+.fig .num { font-size: clamp(40px, 5vw, 72px); line-height: 1; white-space: nowrap; }
 .fig p:last-child { font-size: 16px; color: var(--muted); max-width: 26em; }
-.note { margin-top: clamp(48px, 6vw, 72px); padding-top: 24px; border-top: 1px solid var(--line); max-width: 900px; }
+.note { margin-top: clamp(48px, 6vw, 72px); padding-top: 24px; border-top: 1px solid var(--line); max-width: 920px; }
 
-/* still unproven */
-.open { display: flex; flex-direction: column; }
-.open li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding-block: 26px; border-top: 1px solid var(--line); }
+/* unproven */
+.open li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding-block: 26px; border-top: 1px solid var(--line); }
 .open li:last-child { border-bottom: 1px solid var(--line); }
-.open .n { font: 400 20px/1.5 var(--display); color: var(--muted); }
-.open p { font-size: 18px; max-width: 52em; }
+.open .n { font: 400 16px/1.7 var(--display); color: var(--muted); }
+.open p { max-width: 54em; }
 .open b { color: var(--fg); font-weight: 600; }
+@media (min-width: 1020px) { .open li { grid-template-columns: 200px minmax(0, 1fr); } }
 
-/* roadmap */
-.road { display: grid; gap: 0; }
-.road li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 6px 24px; padding-block: 26px; border-top: 1px solid var(--line); }
-.road .when { font: 600 13px/1.6 var(--body); letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
+/* roadmap tiers */
+.road { display: grid; border-top: 1px solid var(--line-strong); }
+@media (min-width: 1180px) { .road { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.road li { display: flex; flex-direction: column; gap: 12px; padding: 28px 0 34px; border-bottom: 1px solid var(--line); }
+@media (min-width: 1180px) { .road li { padding: 30px 28px 38px; border-right: 1px solid var(--line); border-bottom: 0; } .road li:first-child { padding-left: 0; } .road li:last-child { border-right: 0; } }
+.road .when { font: 400 12px/1.4 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .road li.done .when { color: var(--fg); }
-.road h3 { font: 600 16px/1.35 var(--body); letter-spacing: 0.2em; }
-.road p { grid-column: 2; font-size: 16px; }
-@media (min-width: 1180px) {
-  .road { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 28px; }
-  .road li { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 12px; border-top: 2px solid var(--line); }
-  .road li.done { border-top-color: var(--fg); }
-  .road p { grid-column: auto; }
-}
-@media (max-width: 520px) { .road li { grid-template-columns: minmax(0, 1fr); } .road p { grid-column: auto; } }
-.cost { margin-top: clamp(40px, 5vw, 64px); display: flex; flex-direction: column; gap: 10px; }
-.cost .num { font-size: clamp(26px, 3.2vw, 42px); line-height: 1.2; }
+.road li.done { box-shadow: inset 0 3px 0 var(--fg); }
+.road p { font-size: 16px; }
+.cost { margin-top: clamp(48px, 6vw, 80px); display: grid; gap: 12px; }
+.cost .num { font-size: clamp(24px, 3.2vw, 44px); line-height: 1.2; }
 
-/* film: the vertical 30 s film beside its words, the wide trailer below */
-.film video { width: 100%; aspect-ratio: 16 / 9; background: var(--band); }
-.film figcaption { margin-top: 14px; }
-.reel { display: grid; gap: 32px; margin-bottom: clamp(72px, 10vw, 128px); }
-.reel figure { width: min(100%, 440px, calc(80vh * 0.5625)); }
-.film .reel video { aspect-ratio: 9 / 16; background: #000; }
-.reel-copy { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
-.film h3 { margin-bottom: 4px; }
-.film .trailer h3 { margin-bottom: 24px; }
-@media (min-width: 860px) { .reel { grid-template-columns: min(440px, calc(80vh * 0.5625)) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: end; } .reel figure { width: 100%; } }
+/* film */
+.film-main { position: relative; background: #000; }
+.film-main video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.film-meta { display: grid; gap: 20px; margin-top: 24px; }
+@media (min-width: 1020px) { .film-meta { grid-template-columns: 200px minmax(0, 1fr) auto; align-items: start; } }
+.reel { display: grid; gap: 32px; margin-top: clamp(72px, 9vw, 128px); align-items: end; }
+.reel figure { width: min(100%, 400px, calc(80vh * .5625)); }
+.reel video { width: 100%; aspect-ratio: 9 / 16; background: #000; }
+@media (min-width: 860px) { .reel { grid-template-columns: min(400px, calc(80vh * .5625)) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); } .reel figure { width: 100%; } }
 
-/* looking for + contact */
-.ask { display: grid; gap: 40px; }
-@media (min-width: 760px) { .ask { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1180px) { .ask { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* contact */
+.ask { margin-top: 8px; }
 .contact { margin-top: clamp(64px, 8vw, 110px); display: grid; gap: 28px; padding-top: 40px; border-top: 1px solid var(--line-strong); }
 @media (min-width: 1020px) { .contact { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
-.mail { font: 400 clamp(22px, 3vw, 40px)/1.2 var(--display); letter-spacing: 0.04em; color: var(--fg); word-break: break-word; }
+.mail { font: 400 clamp(20px, 2.8vw, 38px)/1.2 var(--display); letter-spacing: .04em; color: var(--fg); overflow-wrap: anywhere; }
+.mail a { text-decoration: none; border-bottom: 1px solid var(--line-strong); }
 
-footer { background: var(--bg); border-top: 1px solid var(--line); padding-block: 40px 56px; }
+footer { border-top: 1px solid var(--line); padding-block: 40px 120px; }
 .foot { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
-.foot p { font: 600 12px/1.6 var(--body); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); max-width: 60em; }
+.foot p { font: 600 11px/1.6 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); max-width: 60em; }
 
-@media (prefers-reduced-motion: reduce) { .status i { animation: none; } .btn, .top { transition: none; } }
+/* floating section bar */
+.dock { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 40; transform: translate(-50%, 140%); transition: transform .4s cubic-bezier(.2,.7,.2,1); width: min(calc(100% - 32px), 440px); }
+.dock.on { transform: translate(-50%, 0); }
+.dock-bar { display: flex; align-items: center; gap: 4px; background: rgba(12,13,15,.94); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #fff; padding: 6px; box-shadow: 0 14px 40px rgba(0,0,0,.35); }
+.dock-bar > a { display: grid; place-items: center; width: 40px; height: 40px; flex: none; }
+.dock-bar > a svg { width: 24px; height: 24px; }
+.dock-cur { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; background: none; border: 0; color: #fff; cursor: pointer; text-align: left; }
+.dock-cur b { font: 400 11px/1 var(--display); letter-spacing: .08em; color: rgba(255,255,255,.5); flex: none; }
+.dock-cur span { font: 600 12px/1 var(--body); letter-spacing: .22em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dock-cur svg { margin-left: auto; width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .25s; flex: none; }
+.dock-cur[aria-expanded="true"] svg { transform: rotate(180deg); }
+.dock-step { width: 40px; height: 40px; background: none; border: 0; border-left: 1px solid rgba(255,255,255,.12); color: #fff; cursor: pointer; display: grid; place-items: center; flex: none; }
+.dock-step svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; }
+@media (max-width: 480px) { .dock-step { display: none; } }
+.dock-list { position: absolute; left: 0; right: 0; bottom: calc(100% + 8px); background: rgba(12,13,15,.97); border: 1px solid rgba(255,255,255,.14); padding: 6px; max-height: 70vh; overflow-y: auto; }
+.dock-list a { display: flex; gap: 14px; align-items: center; padding: 12px 12px; text-decoration: none; color: rgba(255,255,255,.75); font: 600 12px/1.2 var(--body); letter-spacing: .2em; text-transform: uppercase; }
+.dock-list a b { font: 400 11px/1 var(--display); letter-spacing: .08em; color: rgba(255,255,255,.4); width: 22px; }
+.dock-list a:hover, .dock-list a[aria-current="true"] { color: #fff; background: rgba(255,255,255,.07); }
+
+/* reveal */
+.rv { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } .status i { animation: none; } .dock, .top, .btn { transition: none; } }
 </style>
+</head>
+<body>
 
 <header class="top" id="top-bar">
   <div class="wrap top-in">
+    <nav class="top-left" aria-label="Hlavní">
+      <a href="#sen"><span lang="cs">Loď</span><span lang="en">Ship</span></a>
+      <a href="#let"><span lang="cs">Let</span><span lang="en">Flight</span></a>
+      <a href="#film">Film</a>
+    </nav>
     <a class="brand" href="#start" aria-label="Monolyth">
       <svg viewBox="0 0 512 512" aria-hidden="true"><polygon points="126,372 126,160 178,160 256,262 334,160 386,160 386,372 334,372 334,252 256,354 178,252 178,372" fill="#ffffff"/><polygon points="256,90 287,214 256,197 225,214" fill="#ffffff"/></svg>
       <span>MONOLYTH</span>
     </a>
-    <nav class="nav" aria-label="Sekce">
-      <a href="#sen"><span lang="cs">Loď</span><span lang="en">Ship</span></a>
-      <a href="#let"><span lang="cs">Let</span><span lang="en">Flight</span></a>
-      <a href="#bezpecnost"><span lang="cs">Bezpečnost</span><span lang="en">Safety</span></a>
-      <a href="#plan"><span lang="cs">Plán</span><span lang="en">Roadmap</span></a>
-      <a href="#film">Film</a>
-      <a href="#kontakt"><span lang="cs">Kontakt</span><span lang="en">Contact</span></a>
-    </nav>
     <div class="lang" role="group" aria-label="Jazyk / Language">
-      <button type="button" id="lang-cs" data-l="cs" aria-pressed="true">CZ</button><span aria-hidden="true">/</span><button type="button" id="lang-en" data-l="en" aria-pressed="false">EN</button>
-    </div>
-    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
-  </div>
-  <div class="menu" id="menu" hidden>
-    <div class="wrap">
-      <a href="#sen"><span lang="cs">Loď</span><span lang="en">Ship</span></a>
-      <a href="#let"><span lang="cs">Let</span><span lang="en">Flight</span></a>
-      <a href="#bezpecnost"><span lang="cs">Bezpečnost</span><span lang="en">Safety</span></a>
-      <a href="#plan"><span lang="cs">Plán</span><span lang="en">Roadmap</span></a>
-      <a href="#film">Film</a>
-      <a href="#kontakt"><span lang="cs">Kontakt</span><span lang="en">Contact</span></a>
+      <button type="button" data-l="cs" aria-pressed="true">CZ</button><span aria-hidden="true">/</span><button type="button" data-l="en" aria-pressed="false">EN</button>
     </div>
   </div>
 </header>
 
 <main>
-  <!-- 1 · hero -->
-  <section class="scene" id="start">
-    <video class="media" autoplay muted loop playsinline preload="auto" poster="img/03-sen-19-start-soumrak.jpg" aria-label="Sen vzlétá kolmo na raketách pod trupem"><source src="video/start.mp4" type="video/mp4"></video>
+  <!-- 1 · úvod: smyčka z nového filmu -->
+  <section class="hero" id="start" data-name-cs="Úvod" data-name-en="Overview">
+    <video autoplay muted loop playsinline preload="auto" poster="img/film-uvod.jpg" aria-label="Loď Sen stojí za soumraku na rampě, pak zapálí rakety pod trupem a vzlétne"><source src="video/vzlet-smycka.mp4" type="video/mp4"></video>
     <div class="shade"></div>
     <div class="wrap">
-      <div class="copy">
-        <p class="status"><i></i><span lang="cs">Koncepční studie · 2026</span><span lang="en">Concept study · 2026</span></p>
-        <h1>SEN</h1>
-        <p class="tagline"><span lang="cs">Vesmírná loď, která startuje i přistává kolmo. Kdekoli.</span><span lang="en">The spaceship that takes off and lands vertically. Anywhere.</span></p>
-        <div class="ctas">
-          <a class="btn" href="#sen"><span lang="cs">Prohlédnout loď</span><span lang="en">Explore the ship</span></a>
-          <a class="btn" href="#film"><svg viewBox="0 0 12 12" aria-hidden="true"><polygon points="2,1 11,6 2,11"/></svg><span lang="cs">Přehrát film</span><span lang="en">Watch the film</span></a>
+      <p class="crumb"><a href="#start">Monolyth</a> / Sen · <span lang="cs">typ E</span><span lang="en">type E</span></p>
+      <h1 class="mega"><span class="l" lang="cs">Vesmírná</span><span class="l l2" lang="cs">loď Sen</span><span class="l" lang="en">Spaceship</span><span class="l l2" lang="en">Sen</span></h1>
+      <div class="hero-low">
+        <div class="hero-copy">
+          <p class="status"><i></i><span lang="cs">Koncepční studie · 2026</span><span lang="en">Concept study · 2026</span></p>
+          <p lang="cs">Jednostupňová loď pro šest lidí. Startuje i přistává kolmo na raketách pod trupem, stoupá na křídlech a dýchá vzduch až do Mach 4,7. Kdekoli, bez věže a bez dráhy.</p>
+          <p lang="en">A single-stage ship for a crew of six. It takes off and lands vertically on rockets under its hull, climbs on its wings and breathes air up to Mach 4.7. Anywhere, with no tower and no runway.</p>
+          <div><a class="btn solid" href="#film"><svg viewBox="0 0 12 12" aria-hidden="true"><polygon points="2,1 11,6 2,11"/></svg><span lang="cs">Přehrát film</span><span lang="en">Watch the film</span></a></div>
         </div>
+        <nav class="jump" aria-label="Rychlé odkazy">
+          <a href="#sen"><span lang="cs">Přehled lodi</span><span lang="en">Ship overview</span><b>03</b></a>
+          <a href="#let"><span lang="cs">Profil letu</span><span lang="en">Flight profile</span><b>04</b></a>
+          <a href="#bezpecnost"><span lang="cs">Bezpečnost</span><span lang="en">Safety</span><b>08</b></a>
+          <a href="#plan"><span lang="cs">Plán</span><span lang="en">Roadmap</span><b>11</b></a>
+        </nav>
       </div>
     </div>
-    <p class="scroll-cue" aria-hidden="true">Monolyth · Sen · <span lang="cs">typ E</span><span lang="en">type E</span></p>
   </section>
 
-  <!-- 2 · numbers -->
-  <section class="band" aria-label="Sen v číslech">
+  <!-- čísla -->
+  <section class="ink" aria-label="Sen v číslech" style="padding-block: clamp(56px, 7vw, 96px)">
     <div class="wrap stats">
       <div class="stat"><p class="num"><span lang="cs">1 474</span><span lang="en">1,474</span><small>t</small></p><p><span lang="cs">Vzletová hmotnost</span><span lang="en">Liftoff mass</span></p></div>
       <div class="stat"><p class="num">6</p><p><span lang="cs">Lidí posádky</span><span lang="en">Crew</span></p></div>
@@ -269,70 +315,91 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding-block
     </div>
   </section>
 
-  <!-- 3 · mission -->
-  <section class="scene" id="mise">
-    <img class="media" src="img/14-mars-2-pristava.jpg" alt="Sen přistává na Marsu na raketách pod trupem" loading="lazy">
-    <div class="shade"></div>
+  <!-- 01 · mise -->
+  <section class="sec paper" id="mise" data-name-cs="Mise" data-name-en="Mission">
     <div class="wrap">
-      <div class="copy">
-        <p class="eyebrow"><span lang="cs">Mise</span><span lang="en">Mission</span></p>
-        <h2><span lang="cs">Přistát kdekoli. Znovu vzlétnout.</span><span lang="en">Land anywhere. Take off again.</span></h2>
-        <p class="lede" lang="cs">Dnešní rakety potřebují startovní věž, přistávací plochu nebo dráhu. Sen nepotřebuje nic z toho. Je to jednostupňová loď, která se celá vrací a celá znovu letí.</p>
-        <p class="lede" lang="en">Today’s rockets need a launch tower, a landing pad or a runway. Sen needs none of them. It is a single-stage ship that comes back whole and flies again whole.</p>
+      <div class="sec-head rv">
+        <p class="kicker"><span lang="cs">Mise</span><span lang="en">Mission</span></p>
+        <h2 class="big"><span class="l" lang="cs">Přistát</span><span class="l l2" lang="cs">kdekoli</span><span class="l" lang="en">Land</span><span class="l l2" lang="en">anywhere</span></h2>
       </div>
-    </div>
-  </section>
-
-  <!-- 4 · vehicle overview -->
-  <section class="band alt" id="sen">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Sen · <span lang="cs">typ E</span><span lang="en">type E</span></p>
-        <h2><span lang="cs">Přehled</span><span lang="en">Overview</span></h2>
-        <div class="units" role="group" aria-label="Jednotky / Units">
-          <button type="button" id="u-si" data-u="si" aria-pressed="true"><span lang="cs">Metrické</span><span lang="en">Metric</span></button><span aria-hidden="true">|</span><button type="button" id="u-us" data-u="us" aria-pressed="false">US</button>
+      <div class="split rv">
+        <figure class="media-box"><img src="img/14-mars-2-pristava.jpg" alt="Sen přistává na Marsu na raketách pod trupem" loading="lazy"></figure>
+        <div class="body">
+          <p class="lede" lang="cs">Dnešní rakety potřebují startovní věž, přistávací plochu nebo dráhu. Sen nepotřebuje nic z toho.</p>
+          <p class="lede" lang="en">Today’s rockets need a launch tower, a landing pad or a runway. Sen needs none of them.</p>
+          <p lang="cs">Je to jednostupňová loď, která se celá vrací a celá znovu letí. Na raketách pod trupem dosedne na Zemi, na Měsíci i na Marsu a ze stejného místa zase vzlétne.</p>
+          <p lang="en">It is a single-stage ship that comes back whole and flies again whole. On the rockets under its hull it touches down on Earth, the Moon or Mars, and lifts off again from the same spot.</p>
         </div>
       </div>
-      <div class="veh">
-        <dl class="specs">
-          <div><dt><span lang="cs">Délka</span><span lang="en">Length</span></dt><dd data-si="84" data-siu="m" data-us="276" data-usu="ft">84 m</dd></div>
-          <div><dt><span lang="cs">Rozpětí</span><span lang="en">Wingspan</span></dt><dd data-si="46.1" data-siu="m" data-us="151" data-usu="ft">46,1 m</dd></div>
-          <div><dt><span lang="cs">Vzletová hmotnost</span><span lang="en">Liftoff mass</span></dt><dd data-si="1474" data-siu="t" data-us="3250000" data-usu="lb">1 474 t</dd></div>
-          <div><dt><span lang="cs">Posádka</span><span lang="en">Crew</span></dt><dd>6</dd></div>
-          <div><dt><span lang="cs">Náklad na 200 km, z Česka</span><span lang="en">Payload to 200 km, Czechia</span></dt><dd data-si="23.5" data-siu="t" data-us="51900" data-usu="lb">23,5 t</dd></div>
-          <div><dt><span lang="cs">Náklad na 200 km, z rovníku</span><span lang="en">Payload to 200 km, equator</span></dt><dd data-si="36.3" data-siu="t" data-us="80100" data-usu="lb">36,3 t</dd></div>
-          <div><dt><span lang="cs">Rakety pod trupem</span><span lang="en">Rockets under the hull</span></dt><dd data-pre="8 × " data-si="2270" data-siu="kN" data-us="510300" data-usu="lbf">8 × 2 270 kN</dd></div>
-          <div><dt><span lang="cs">Motory Dech, na vzduch</span><span lang="en">Dech engines, on air</span></dt><dd data-pre="2 × " data-si="4.1" data-siu="MN" data-us="922000" data-usu="lbf">2 × 4,1 MN</dd></div>
-          <div><dt><span lang="cs">Dýchá vzduch do</span><span lang="en">Breathes air up to</span></dt><dd data-pre="Mach " data-si="5.5" data-us="5.5">Mach 5,5</dd></div>
-          <div><dt><span lang="cs">Rozchod přistávacích nohou</span><span lang="en">Landing leg track</span></dt><dd data-si="11" data-siu="m" data-us="36" data-usu="ft">11 m</dd></div>
-          <div><dt><span lang="cs">Přistane od rampy</span><span lang="en">Lands from its pad</span></dt><dd data-si="220" data-siu="m" data-us="720" data-usu="ft">220 m</dd></div>
-        </dl>
-        <figure>
-          <img src="img/x-sen-5-z-boku.jpg" alt="Sen z boku, stojí na čtyřech nohách" loading="lazy">
-          <figcaption class="small"><span lang="cs">Render z našeho modelu v Blenderu. Rozměry odpovídají simulaci.</span><span lang="en">Render of our Blender model. The proportions match the simulation.</span></figcaption>
-        </figure>
-      </div>
     </div>
   </section>
 
-  <!-- 5 · flight profile -->
-  <section class="band" id="let">
+  <!-- 02 · přehled -->
+  <section class="sec ink" id="sen" data-name-cs="Přehled lodi" data-name-en="Ship overview">
     <div class="wrap">
-      <div class="head">
-        <p class="eyebrow"><span lang="cs">Profil letu</span><span lang="en">Flight profile</span></p>
-        <h2><span lang="cs">Z rampy na oběžnou dráhu a zpět</span><span lang="en">From the pad to orbit and back</span></h2>
-        <p class="lede" lang="cs">Loď se nikdy nestaví na ocas. Vzlétne vodorovně, stoupá jako letadlo a vodorovně zase přistane.</p>
-        <p class="lede" lang="en">The ship never stands on its tail. It lifts off level, climbs like an aircraft and lands level again.</p>
+      <div class="sec-head rv">
+        <p class="kicker"><span lang="cs">Sen · typ E</span><span lang="en">Sen · type E</span></p>
+        <h2 class="big"><span class="l" lang="cs">Přehled</span><span class="l l2" lang="cs">lodi</span><span class="l" lang="en">Ship</span><span class="l l2" lang="en">overview</span></h2>
       </div>
-      <div class="profile">
+      <div class="split rv">
+        <figure class="media-box wide">
+          <img src="img/foto-zepredu-shora.jpg" alt="Bílá loď Sen v letu mezi mraky: tmavý nos, kokpit, nápis MONOLYTH SEN-2 a motor Dech-2 na konci křídla" loading="lazy">
+          <figcaption class="small"><span lang="cs">Render z našeho modelu v Blenderu. Rozměry odpovídají simulaci, obloha je skutečná fotografie.</span><span lang="en">Render of our Blender model. The proportions match the simulation; the sky is a real photograph.</span></figcaption>
+        </figure>
+        <div class="body">
+          <div class="units" role="group" aria-label="Jednotky / Units">
+            <button type="button" data-u="si" aria-pressed="true"><span lang="cs">Metrické</span><span lang="en">Metric</span></button><span aria-hidden="true">|</span><button type="button" data-u="us" aria-pressed="false">US</button>
+          </div>
+          <dl class="specs">
+            <div><dt><span lang="cs">Délka</span><span lang="en">Length</span></dt><dd data-si="84" data-siu="m" data-us="276" data-usu="ft">84 m</dd></div>
+            <div><dt><span lang="cs">Rozpětí</span><span lang="en">Wingspan</span></dt><dd data-si="46.1" data-siu="m" data-us="151" data-usu="ft">46,1 m</dd></div>
+            <div><dt><span lang="cs">Vzletová hmotnost</span><span lang="en">Liftoff mass</span></dt><dd data-si="1474" data-siu="t" data-us="3250000" data-usu="lb">1 474 t</dd></div>
+            <div><dt><span lang="cs">Posádka</span><span lang="en">Crew</span></dt><dd>6</dd></div>
+            <div><dt><span lang="cs">Náklad na 200 km, z Česka</span><span lang="en">Payload to 200 km, Czechia</span></dt><dd data-si="23.5" data-siu="t" data-us="51900" data-usu="lb">23,5 t</dd></div>
+            <div><dt><span lang="cs">Náklad na 200 km, z rovníku</span><span lang="en">Payload to 200 km, equator</span></dt><dd data-si="36.3" data-siu="t" data-us="80100" data-usu="lb">36,3 t</dd></div>
+            <div><dt><span lang="cs">Rakety pod trupem</span><span lang="en">Rockets under the hull</span></dt><dd data-pre="8 × " data-si="2270" data-siu="kN" data-us="510300" data-usu="lbf">8 × 2 270 kN</dd></div>
+            <div><dt><span lang="cs">Motory Dech, na vzduch</span><span lang="en">Dech engines, on air</span></dt><dd data-pre="2 × " data-si="4.1" data-siu="MN" data-us="922000" data-usu="lbf">2 × 4,1 MN</dd></div>
+            <div><dt><span lang="cs">Dýchá vzduch do</span><span lang="en">Breathes air up to</span></dt><dd data-pre="Mach " data-si="5.5" data-us="5.5">Mach 5,5</dd></div>
+            <div><dt><span lang="cs">Rozchod přistávacích nohou</span><span lang="en">Landing leg track</span></dt><dd data-si="11" data-siu="m" data-us="36" data-usu="ft">11 m</dd></div>
+            <div><dt><span lang="cs">Přistane od rampy</span><span lang="en">Lands from its pad</span></dt><dd data-si="220" data-siu="m" data-us="720" data-usu="ft">220 m</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="gal rv">
+        <figure><img src="img/foto-bok.jpg" alt="Sen z boku v letu, na trupu nápis MONOLYTH SEN-2" loading="lazy"><figcaption class="small"><span lang="cs">Z boku</span><span lang="en">From the side</span></figcaption></figure>
+        <figure><img src="img/foto-zezadu.jpg" alt="Sen zezadu v letu, oba motory Dech-2 hoří" loading="lazy"><figcaption class="small"><span lang="cs">Zezadu, motory Dech-2 hoří</span><span lang="en">From behind, Dech-2 engines burning</span></figcaption></figure>
+        <figure><img src="img/foto-shora.jpg" alt="Sen shora na tmavém pozadí: bílý trup s oranžovými pruhy a motory na koncích křídel" loading="lazy"><figcaption class="small"><span lang="cs">Shora</span><span lang="en">From above</span></figcaption></figure>
+        <figure><img src="img/foto-zdola.jpg" alt="Sen zepředu zdola v letu, je vidět tmavý tepelný štít" loading="lazy"><figcaption class="small"><span lang="cs">Zepředu zdola</span><span lang="en">From the front, below</span></figcaption></figure>
+        <figure><img src="img/foto-rampa-z-vysky.jpg" alt="Sen na rampě při pohledu z výšky, kolem plot a vrátnice, z ventilů jde pára" loading="lazy"><figcaption class="small"><span lang="cs">Na rampě z výšky</span><span lang="en">On the pad, from above</span></figcaption></figure>
+        <figure><img src="img/foto-zapad.jpg" alt="Sen na rampě zezadu, slunce zapadá za lodí" loading="lazy"><figcaption class="small"><span lang="cs">Na rampě při západu slunce</span><span lang="en">On the pad at sunset</span></figcaption></figure>
+      </div>
+      <figure class="media-box pano rv" style="margin-top: clamp(44px, 5.5vw, 80px); margin-bottom: 0">
+        <img src="img/foto-posadka.jpg" alt="Šest postav v bílých kombinézách jde po rampě k lodi Sen, která je mnohonásobně větší než ony" loading="lazy">
+        <figcaption class="small"><span lang="cs">Šest postav u lodi dlouhé 84 m. Jsou to jen jednoduché figuríny pro měřítko.</span><span lang="en">Six figures beside the 84 m ship. They are simple mannequins, there only for scale.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 03 · profil letu -->
+  <section class="sec paper" id="let" data-name-cs="Profil letu" data-name-en="Flight profile">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="kicker"><span lang="cs">Profil letu</span><span lang="en">Flight profile</span></p>
+        <div class="body">
+          <h2 class="big"><span class="l" lang="cs">Z rampy</span><span class="l l2" lang="cs">na orbitu</span><span class="l" lang="en">Pad</span><span class="l l2" lang="en">to orbit</span></h2>
+          <p class="lede" lang="cs">Loď se nikdy nestaví na ocas. Vzlétne vodorovně, stoupá jako letadlo a vodorovně zase přistane.</p>
+          <p class="lede" lang="en">The ship never stands on its tail. It lifts off level, climbs like an aircraft and lands level again.</p>
+        </div>
+      </div>
+      <div class="profile rv">
         <svg viewBox="0 0 1200 380" role="img" aria-label="Schéma letu: svislý vzlet, rozjezd, křídla, stoupání na vzduch, raketou na oběžnou dráhu, návrat, svislé přistání">
-          <line x1="20" y1="330" x2="1180" y2="330" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
-          <line x1="20" y1="60" x2="1180" y2="60" stroke="rgba(255,255,255,0.14)" stroke-width="1" stroke-dasharray="4 8"/>
-          <line x1="20" y1="168" x2="1180" y2="168" stroke="rgba(255,255,255,0.14)" stroke-width="1" stroke-dasharray="4 8"/>
+          <line class="g" x1="20" y1="330" x2="1180" y2="330" stroke-width="1"/>
+          <line class="g" x1="20" y1="60" x2="1180" y2="60" stroke-width="1" stroke-dasharray="4 8"/>
+          <line class="g" x1="20" y1="168" x2="1180" y2="168" stroke-width="1" stroke-dasharray="4 8"/>
           <text x="24" y="50" font-size="13"><tspan lang="cs">OBĚŽNÁ DRÁHA 200 KM</tspan><tspan lang="en">ORBIT 200 KM</tspan></text>
           <text x="24" y="158" font-size="13"><tspan lang="cs">22 KM · MACH 4,7</tspan><tspan lang="en">22 KM · MACH 4.7</tspan></text>
-          <path d="M70 330 L70 302 C110 298 150 292 200 284 C260 272 300 258 340 244 C420 214 500 186 560 168 C640 140 700 92 770 62 L900 60" fill="none" stroke="#ffffff" stroke-width="2.5"/>
-          <path d="M900 60 C980 60 1040 150 1078 252 C1092 286 1110 296 1110 302 L1110 330" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="10 8"/>
+          <path d="M70 330 L70 302 C110 298 150 292 200 284 C260 272 300 258 340 244 C420 214 500 186 560 168 C640 140 700 92 770 62 L900 60" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M900 60 C980 60 1040 150 1078 252 C1092 286 1110 296 1110 302 L1110 330" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="10 8"/>
           <circle class="pt" cx="70" cy="302" r="8"/><text class="pn" x="70" y="282" font-size="16" text-anchor="middle">01</text>
           <circle class="pt" cx="200" cy="284" r="8"/><text class="pn" x="200" y="264" font-size="16" text-anchor="middle">02</text>
           <circle class="pt" cx="340" cy="244" r="8"/><text class="pn" x="340" y="224" font-size="16" text-anchor="middle">03</text>
@@ -343,7 +410,7 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding-block
           <text x="1176" y="356" font-size="12" text-anchor="end"><tspan lang="cs">SCHÉMA, NENÍ V MĚŘÍTKU</tspan><tspan lang="en">SCHEMATIC, NOT TO SCALE</tspan></text>
         </svg>
       </div>
-      <ol class="phases">
+      <ol class="phases rv">
         <li><span class="n">01</span><h3><span lang="cs">Svislý vzlet</span><span lang="en">Vertical liftoff</span></h3><p lang="cs">Osm raket pod trupem se nejdřív rozběhne na 60 % tahu a řízení je zkontroluje. Pak zvednou 1 474 t do výšky 20 m.</p><p lang="en">Eight rockets under the hull first run at 60 % thrust while the computer checks them. Then they lift 1,474 t to 20 m.</p></li>
         <li><span class="n">02</span><h3><span lang="cs">Rozjezd</span><span lang="en">Run-up</span></h3><p lang="cs">Rakety se skloní o 20° dozadu a tlačí, motory Dech loď zrychlují.</p><p lang="en">The rockets tilt 20° back and push while the Dech engines speed the ship up.</p></li>
         <li><span class="n">03</span><h3><span lang="cs">Nesou křídla</span><span lang="en">Wings take over</span></h3><p lang="cs">Při 573 km/h loď zvedne nos, váhu převezmou křídla a rakety zhasnou, 32 s po vzletu.</p><p lang="en">At 573 km/h the nose comes up, the wings take the weight and the rockets shut down, 32 s after liftoff.</p></li>
@@ -355,68 +422,67 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding-block
     </div>
   </section>
 
-  <!-- 6 · vertical takeoff -->
-  <section class="scene" id="svisly-start">
-    <img class="media" src="img/12-sen-4-zespodu.jpg" alt="Sen zespodu, osm raket pod trupem hoří" loading="lazy">
+  <!-- svislý start: záběr z nového filmu -->
+  <section class="scene" id="svisly-start" data-name-cs="Svislý start" data-name-en="Vertical takeoff">
+    <img class="media" src="img/film-vzlet-plot.jpg" alt="Sen se zvedá z oblaku prachu na osmi raketách pod trupem, v popředí plot" loading="lazy">
     <div class="shade"></div>
+    <div class="wrap rv">
+      <p class="kicker"><span lang="cs">Svislý start</span><span lang="en">Vertical takeoff</span></p>
+      <h2 class="big"><span class="l" lang="cs">Osm raket</span><span class="l l2" lang="cs">pod trupem</span><span class="l" lang="en">Eight rockets</span><span class="l l2" lang="en">under the hull</span></h2>
+      <p class="lede" lang="cs">8 × 2 270 kN na metan a kyslík, tlak v komoře 250 bar, tedy tah dnešního motoru Raptor. Zvednou 1 474 t, skloní se o 20° a tlačí loď dopředu, a jakmile ji unesou křídla, zhasnou. Metan i kyslík se dají vyrobit na Marsu z oxidu uhličitého a ledu, takže loď natankuje i na cestu domů.</p>
+      <p class="lede" lang="en">8 × 2,270 kN, burning methane and oxygen at 250 bar chamber pressure, the thrust class of today’s Raptor. They lift 1,474 t, tilt 20° to push the ship forward and shut down once the wings carry it. Methane and oxygen can be made on Mars from carbon dioxide and ice, so the ship can refuel there for the trip home.</p>
+    </div>
+  </section>
+
+  <!-- 05 · technologie -->
+  <section class="sec paper" id="technologie" data-name-cs="Technologie" data-name-en="Technology">
     <div class="wrap">
-      <div class="copy">
-        <p class="eyebrow"><span lang="cs">Svislý start</span><span lang="en">Vertical takeoff</span></p>
-        <h2><span lang="cs">Osm raket pod trupem</span><span lang="en">Eight rockets under the hull</span></h2>
-        <p class="lede" lang="cs">8 × 2 270 kN na metan a kyslík, tlak v komoře 250 bar, tedy tah dnešního motoru Raptor. Zvednou 1 474 t, skloní se o 20° a tlačí loď dopředu, a jakmile ji unesou křídla, zhasnou. Metan i kyslík se dají vyrobit na Marsu z oxidu uhličitého a ledu, takže loď natankuje i na cestu domů.</p>
-        <p class="lede" lang="en">8 × 2,270 kN, burning methane and oxygen at 250 bar chamber pressure, the thrust class of today’s Raptor. They lift 1,474 t, tilt 20° to push the ship forward and shut down once the wings carry it. Methane and oxygen can be made on Mars from carbon dioxide and ice, so the ship can refuel there for the trip home.</p>
+      <div class="sec-head rv">
+        <p class="kicker"><span lang="cs">Technologie</span><span lang="en">Technology</span></p>
+        <div class="body">
+          <h2 class="big"><span class="l" lang="cs">Čtyři</span><span class="l l2" lang="cs">klíčové díly</span><span class="l" lang="en">Four</span><span class="l l2" lang="en">key pieces</span></h2>
+          <p class="lede" lang="cs">Ani jeden z nich není sci-fi. Každý už v nějaké podobě někdo postavil nebo vyzkoušel. Spojit je v jedné lodi zatím nikdo nezkusil.</p>
+          <p class="lede" lang="en">None of them is science fiction. Each has been built or tested in some form. Nobody has yet put them together in one ship.</p>
+        </div>
+      </div>
+      <div class="cards c4 rv">
+        <div class="card"><p class="no">01</p><h3><span lang="cs">Motor Dech-2</span><span lang="en">Dech-2 engine</span></h3><p lang="cs">Předchlazený motor třídy SABRE. Ochladí nasávaný vzduch na −148 °C, dýchá vzduch až do Mach 5,5 a pak tytéž komory spalují kapalný kyslík. Předchladič této třídy zvládl v roce 2019 teploty vzduchu odpovídající Mach 5.</p><p lang="en">A precooled air-breathing engine of the SABRE class. It cools incoming air to −148 °C, breathes air up to Mach 5.5, then the same chambers burn liquid oxygen. A precooler of this class handled Mach 5 air temperatures in a 2019 test.</p></div>
+        <div class="card"><p class="no">02</p><h3><span lang="cs">Rakety pod trupem</span><span lang="en">Rockets under the hull</span></h3><p lang="cs">Osm motorů na metan a kyslík vedle přistávacích nohou. Zvednou plnou loď ze Země, posadí ji zpátky a zvednou ji i z Měsíce a z Marsu.</p><p lang="en">Eight methane–oxygen engines beside the landing legs. They lift the full ship off Earth, set it down again, and lift it off the Moon and Mars.</p></div>
+        <div class="card"><p class="no">03</p><h3><span lang="cs">Kompozitové nádrže</span><span lang="en">Composite tanks</span></h3><p lang="cs">Uhlíková vlákna pro vodík (NASA vyzkoušela kompozitovou vodíkovou nádrž o průměru 5,5 m v roce 2014) i pro kyslík s tenkou vložkou (raketa Electron od Rocket Lab s nimi létá od roku 2017).</p><p lang="en">Carbon fibre for hydrogen (NASA tested a 5.5 m composite hydrogen tank in 2014) and for oxygen with a thin liner (Rocket Lab’s Electron has flown composite oxygen tanks since 2017).</p></div>
+        <div class="card"><p class="no">04</p><h3><span lang="cs">Aerospike Záře</span><span lang="en">Záře aerospike</span></h3><p lang="cs">Lineární aerospike kolem celé zádi. Vyplní dno lodi výtokovými plyny, přidá 1 MN v raketovém režimu a při výpadku bočního motoru tlačí v ose lodi.</p><p lang="en">A linear aerospike around the whole tail. It fills the base with exhaust, adds 1 MN in rocket mode and pushes along the centreline when a side engine fails.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- 7 · technology -->
-  <section class="band" id="technologie">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow"><span lang="cs">Technologie</span><span lang="en">Technology</span></p>
-        <h2><span lang="cs">Čtyři klíčové díly</span><span lang="en">Four key pieces</span></h2>
-        <p class="lede" lang="cs">Ani jeden z nich není sci-fi. Každý už v nějaké podobě někdo postavil nebo vyzkoušel. Spojit je v jedné lodi zatím nikdo nezkusil.</p>
-        <p class="lede" lang="en">None of them is science fiction. Each has been built or tested in some form. Nobody has yet put them together in one ship.</p>
-      </div>
-      <div class="grid4">
-        <div class="item"><h3><span lang="cs">Motor Dech-2</span><span lang="en">Dech-2 engine</span></h3><p lang="cs">Předchlazený motor třídy SABRE. Ochladí nasávaný vzduch na −148 °C, dýchá vzduch až do Mach 5,5 a pak tytéž komory spalují kapalný kyslík. Předchladič této třídy zvládl v roce 2019 teploty vzduchu odpovídající Mach 5.</p><p lang="en">A precooled air-breathing engine of the SABRE class. It cools incoming air to −148 °C, breathes air up to Mach 5.5, then the same chambers burn liquid oxygen. A precooler of this class handled Mach 5 air temperatures in a 2019 test.</p></div>
-        <div class="item"><h3><span lang="cs">Rakety pod trupem</span><span lang="en">Rockets under the hull</span></h3><p lang="cs">Osm motorů na metan a kyslík vedle přistávacích nohou. Zvednou plnou loď ze Země, posadí ji zpátky a zvednou ji i z Měsíce a z Marsu.</p><p lang="en">Eight methane–oxygen engines beside the landing legs. They lift the full ship off Earth, set it down again, and lift it off the Moon and Mars.</p></div>
-        <div class="item"><h3><span lang="cs">Kompozitové nádrže</span><span lang="en">Composite tanks</span></h3><p lang="cs">Uhlíková vlákna pro vodík (NASA vyzkoušela kompozitovou vodíkovou nádrž o průměru 5,5 m v roce 2014) i pro kyslík s tenkou vložkou (raketa Electron od Rocket Lab s nimi létá od roku 2017).</p><p lang="en">Carbon fibre for hydrogen (NASA tested a 5.5 m composite hydrogen tank in 2014) and for oxygen with a thin liner (Rocket Lab’s Electron has flown composite oxygen tanks since 2017).</p></div>
-        <div class="item"><h3><span lang="cs">Aerospike Záře</span><span lang="en">Záře aerospike</span></h3><p lang="cs">Lineární aerospike kolem celé zádi. Vyplní dno lodi výtokovými plyny, přidá 1 MN v raketovém režimu a při výpadku bočního motoru tlačí v ose lodi.</p><p lang="en">A linear aerospike around the whole tail. It fills the base with exhaust, adds 1 MN in rocket mode and pushes along the centreline when a side engine fails.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8 · orbit still -->
-  <section class="scene" id="orbita">
+  <!-- oběžná dráha -->
+  <section class="scene" id="orbita" data-name-cs="Oběžná dráha" data-name-en="Orbit">
     <img class="media" src="img/x-sen-9-zare-hori.jpg" alt="Sen nad Zemí, aerospike Záře hoří" loading="lazy">
     <div class="shade"></div>
-    <div class="wrap">
-      <div class="copy">
-        <p class="eyebrow"><span lang="cs">Oběžná dráha</span><span lang="en">Orbit</span></p>
-        <h2><span lang="cs">Jeden stupeň až na oběžnou dráhu</span><span lang="en">One stage all the way to orbit</span></h2>
-        <p class="lede" lang="cs">Nejtěžší část stoupání odvede vzduch: motory Dech ho dýchají až do Mach 4,7 ve výšce 22 km. Teprve pak loď přejde na kyslík z vlastních nádrží.</p>
-        <p class="lede" lang="en">Air does the hardest part of the climb: the Dech engines breathe it up to Mach 4.7 at 22 km. Only then does the ship switch to oxygen from its own tanks.</p>
-      </div>
+    <div class="wrap rv">
+      <p class="kicker"><span lang="cs">Oběžná dráha</span><span lang="en">Orbit</span></p>
+      <h2 class="big"><span class="l" lang="cs">Jeden stupeň</span><span class="l l2" lang="cs">na orbitu</span><span class="l" lang="en">One stage</span><span class="l l2" lang="en">to orbit</span></h2>
+      <p class="lede" lang="cs">Nejtěžší část stoupání odvede vzduch: motory Dech ho dýchají až do Mach 4,7 ve výšce 22 km. Teprve pak loď přejde na kyslík z vlastních nádrží.</p>
+      <p class="lede" lang="en">Air does the hardest part of the climb: the Dech engines breathe it up to Mach 4.7 at 22 km. Only then does the ship switch to oxygen from its own tanks.</p>
     </div>
   </section>
 
-  <!-- 9 · safety -->
-  <section class="scene" id="bezpecnost">
-    <video class="media lazy-video" muted loop playsinline preload="none" poster="img/08-sen-14-pristani.jpg" aria-label="Sen přistává kolmo na raketách pod trupem"><source src="video/pristani.mp4" type="video/mp4"></video>
-    <div class="shade"></div>
+  <!-- 06 · bezpečnost -->
+  <section class="sec ink" id="bezpecnost" data-name-cs="Bezpečnost" data-name-en="Safety">
     <div class="wrap">
-      <div class="copy">
-        <p class="eyebrow"><span lang="cs">Bezpečnost</span><span lang="en">Safety</span></p>
-        <h2><span lang="cs">Každá porucha, každou sekundu</span><span lang="en">Every failure, every second</span></h2>
-        <p class="lede" lang="cs">V simulaci jsme vypínali jeden motor po čtvrt sekundě celého vzletu, z Česka i z rovníku. Loď při tom nikdy nenarazila do země. Spočítaný je teď i návrat: po přerušení letu ve vzduchu loď vypustí kyslík, spálí část vodíku a přistane na raketách pod trupem.</p>
-        <p class="lede" lang="en">In the simulation we shut down one engine at every quarter second of the takeoff, from Czechia and from the equator. The ship never hit the ground. The return is now worked out as well: after an airborne abort the ship dumps its oxygen, burns off part of its hydrogen and lands on the rockets under the hull.</p>
+      <div class="sec-head rv">
+        <p class="kicker"><span lang="cs">Bezpečnost</span><span lang="en">Safety</span></p>
+        <h2 class="big"><span class="l" lang="cs">Každá</span><span class="l l2" lang="cs">porucha</span><span class="l" lang="en">Every</span><span class="l l2" lang="en">failure</span></h2>
       </div>
-    </div>
-  </section>
-  <section class="band alt" aria-label="Poruchy">
-    <div class="wrap">
-      <div class="table-box">
+      <div class="split rv">
+        <figure class="media-box wide"><video class="lazy-video" muted loop playsinline preload="none" poster="img/08-sen-14-pristani.jpg" aria-label="Sen přistává kolmo na raketách pod trupem"><source src="video/pristani.mp4" type="video/mp4"></video></figure>
+        <div class="body">
+          <p class="lede" lang="cs">Každá porucha, každou sekundu.</p>
+          <p class="lede" lang="en">Every failure, every second.</p>
+          <p lang="cs">V simulaci jsme vypínali jeden motor po čtvrt sekundě celého vzletu, z Česka i z rovníku. Loď při tom nikdy nenarazila do země. Spočítaný je teď i návrat: po přerušení letu ve vzduchu loď vypustí kyslík, spálí část vodíku a přistane na raketách pod trupem.</p>
+          <p lang="en">In the simulation we shut down one engine at every quarter second of the takeoff, from Czechia and from the equator. The ship never hit the ground. The return is now worked out as well: after an airborne abort the ship dumps its oxygen, burns off part of its hydrogen and lands on the rockets under the hull.</p>
+        </div>
+      </div>
+      <div class="table-box rv">
         <table class="fail" lang="cs">
           <thead><tr><th style="width:20%">Porucha</th><th style="width:16%">Kdy</th><th style="width:36%">Co loď udělá</th><th>Výsledek simulace</th></tr></thead>
           <tbody>
@@ -440,19 +506,19 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding-block
           </tbody>
         </table>
       </div>
-      <p class="note small" lang="cs" style="margin-top:20px;padding-top:0;border-top:0">Vzlet a přistání jsou simulované, kroužení je spočítané jako ustálený let, kdy se tah rovná odporu. Vypustit jde jen kyslík, proto loď po přerušení přistává se 132 až 193 t vodíku v nádržích. Výpadky později v letu (nad 400 m/s) zatím spočítané nejsou.</p>
-      <p class="note small" lang="en" style="margin-top:20px;padding-top:0;border-top:0">The takeoff and the landing are simulated; the circling is worked out as steady flight, where thrust equals drag. Only oxygen can be dumped, so after an abort the ship lands with 132 to 193 t of hydrogen still in its tanks. Failures later in the flight (above 400 m/s) have not been worked out yet.</p>
+      <p class="note small" lang="cs">Vzlet a přistání jsou simulované, kroužení je spočítané jako ustálený let, kdy se tah rovná odporu. Vypustit jde jen kyslík, proto loď po přerušení přistává se 132 až 193 t vodíku v nádržích. Výpadky později v letu (nad 400 m/s) zatím spočítané nejsou.</p>
+      <p class="note small" lang="en">The takeoff and the landing are simulated; the circling is worked out as steady flight, where thrust equals drag. Only oxygen can be dumped, so after an abort the ship lands with 132 to 193 t of hydrogen still in its tanks. Failures later in the flight (above 400 m/s) have not been worked out yet.</p>
     </div>
   </section>
 
-  <!-- 10 · checked -->
-  <section class="band" id="overeno">
+  <!-- 07 · ověřeno -->
+  <section class="sec paper" id="overeno" data-name-cs="Co jsme ověřili" data-name-en="What we checked">
     <div class="wrap">
-      <div class="head">
-        <p class="eyebrow"><span lang="cs">Co jsme ověřili</span><span lang="en">What we checked</span></p>
-        <h2><span lang="cs">Čísla ze simulace</span><span lang="en">Numbers from the simulation</span></h2>
+      <div class="sec-head rv">
+        <p class="kicker"><span lang="cs">Co jsme ověřili</span><span lang="en">What we checked</span></p>
+        <h2 class="big"><span class="l" lang="cs">Čísla</span><span class="l l2" lang="cs">ze simulace</span><span class="l" lang="en">Numbers</span><span class="l l2" lang="en">from simulation</span></h2>
       </div>
-      <div class="figs">
+      <div class="figs rv">
         <div class="fig"><p class="num"><span lang="cs">1 467</span><span lang="en">1,467</span><small>°C</small></p><p><span lang="cs">Nejteplejší místo, špička nosu, při výstupu z rovníku v 73 km při rychlosti 6,2 km/s (z Česka 1 448 °C). Materiál snese 1 650 °C.</span><span lang="en">Hottest spot, the nose tip, on the way up from the equator at 73 km and 6.2 km/s (1,448 °C from Czechia). The material is rated to 1,650 °C.</span></p></div>
         <div class="fig"><p class="num"><span lang="cs">4,0</span><span lang="en">4.0</span><small>g</small></p><p><span lang="cs">Nejvyšší přetížení posádky při stoupání. Průlet atmosférou při návratu 1,4 g, přistávací zážeh 3,4 g na 4,8 sekundy.</span><span lang="en">Highest load on the crew during the climb. Re-entry peaks at 1.4 g, the landing burn at 3.4 g for 4.8 seconds.</span></p></div>
         <div class="fig"><p class="num">&lt;1<small>m/s</small></p><p><span lang="cs">Rychlost dosednutí (ve výpočtu 0,9 m/s), 220 m od rampy, ze které loď vzlétla.</span><span lang="en">Touchdown speed (0.9 m/s in the simulation), 220 m from the pad it took off from.</span></p></div>
@@ -468,16 +534,18 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding-block
     </div>
   </section>
 
-  <!-- 11 · still unproven -->
-  <section class="band alt" id="otevrene">
+  <!-- 08 · neprokázané -->
+  <section class="sec ink" id="otevrene" data-name-cs="Co není prokázané" data-name-en="Still unproven">
     <div class="wrap">
-      <div class="head">
-        <p class="eyebrow"><span lang="cs">Na rovinu</span><span lang="en">Plainly</span></p>
-        <h2><span lang="cs">Co ještě není prokázané</span><span lang="en">What is still unproven</span></h2>
-        <p class="lede" lang="cs">Tyhle body rozhodnou, jestli se Sen dá postavit. Každý se dá vyzkoušet samostatně, a přesně to dělá náš plán.</p>
-        <p class="lede" lang="en">These decide whether Sen can be built at all. Each one can be tested on its own, which is exactly what our plan does.</p>
+      <div class="sec-head rv">
+        <p class="kicker"><span lang="cs">Na rovinu</span><span lang="en">Plainly</span></p>
+        <div class="body">
+          <h2 class="big"><span class="l" lang="cs">Co není</span><span class="l l2" lang="cs">prokázané</span><span class="l" lang="en">Still</span><span class="l l2" lang="en">unproven</span></h2>
+          <p class="lede" lang="cs">Tyhle body rozhodnou, jestli se Sen dá postavit. Každý se dá vyzkoušet samostatně, a přesně to dělá náš plán.</p>
+          <p class="lede" lang="en">These decide whether Sen can be built at all. Each one can be tested on its own, which is exactly what our plan does.</p>
+        </div>
       </div>
-      <ol class="open">
+      <ol class="open rv">
         <li><span class="n">01</span><p lang="cs"><b>Předchlazený motor v plné velikosti.</b> Předchladič tohoto druhu už byl vyzkoušen, ale celý motor ještě nikdy neběžel a firma, která ho vyvíjela, šla v roce 2024 do nucené správy. Motor proto počítáme opatrně, jen s úsporností, jakou pro něj uváděl výrobce.</p><p lang="en"><b>A full-size precooled engine.</b> A precooler of this kind has been tested, but a complete engine has never run, and the company behind it went into administration in 2024. We therefore count the engine conservatively, with no better efficiency than its developer quoted.</p></li>
         <li><span class="n">02</span><p lang="cs"><b>Vztlak při Mach 5 až 7.</b> Po zapálení rakety loď ještě asi půl minuty stoupá na křídlech s úhlem náběhu do 15°. Kolik vztlaku při tom má, je spočítané, ne změřené. Dva naše výpočty se liší o 27 až 85 % a počítáme s tím opatrnějším. Kdyby byl vztlak o 20 % menší, vynesla by loď z Česka 16,2 t místo 23,5 t. Rozhodne až zkouška v tunelu nebo podrobný výpočet proudění.</p><p lang="en"><b>Lift at Mach 5 to 7.</b> After the rockets light, the ship keeps climbing on its wings for about half a minute at up to 15° angle of attack. How much lift it has there is calculated, not measured. Our two calculations differ by 27 to 85 %, and we use the more cautious one. With 20 % less lift the ship would carry 16.2 t from Czechia instead of 23.5 t. Only a wind tunnel test or a detailed flow calculation can settle it.</p></li>
         <li><span class="n">03</span><p lang="cs"><b>Zvednout 1 474 t na raketách a přejít na křídla.</b> Takové předání s tak velkou lodí zatím nikdo neudělal.</p><p lang="en"><b>Lifting 1,474 t on rockets, then flying on wings.</b> Nobody has made this handover with a ship this big.</p></li>
@@ -491,22 +559,22 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding-block
     </div>
   </section>
 
-  <!-- 12 · roadmap -->
-  <section class="band" id="plan">
+  <!-- 09 · plán -->
+  <section class="sec paper" id="plan" data-name-cs="Plán" data-name-en="Roadmap">
     <div class="wrap">
-      <div class="head">
-        <p class="eyebrow"><span lang="cs">Plán</span><span lang="en">Roadmap</span></p>
-        <h2><span lang="cs">Od simulace na oběžnou dráhu</span><span lang="en">From simulation to orbit</span></h2>
+      <div class="sec-head rv">
+        <p class="kicker"><span lang="cs">Plán</span><span lang="en">Roadmap</span></p>
+        <h2 class="big"><span class="l" lang="cs">Od simulace</span><span class="l l2" lang="cs">na orbitu</span><span class="l" lang="en">Simulation</span><span class="l l2" lang="en">to orbit</span></h2>
       </div>
-      <ol class="road">
+      <ol class="road rv">
         <li class="done"><p class="when"><span lang="cs">2026 · hotovo</span><span lang="en">2026 · done</span></p><h3><span lang="cs">Koncept a simulace</span><span lang="en">Concept and simulation</span></h3><p lang="cs">Fyzika letu, motory, konstrukce, ohřev, přistání a každá porucha motoru.</p><p lang="en">Flight physics, engines, structure, heating, landing and every engine failure.</p></li>
         <li><p class="when"><span lang="cs">Roky 1–2</span><span lang="en">Years 1–2</span></p><h3><span lang="cs">Létající model</span><span lang="en">Flying scale model</span></h3><p lang="cs">Malý model, který vzlétne na raketách pod trupem a předá let křídlům.</p><p lang="en">A small model that lifts off on rockets under its hull and hands over to its wings.</p></li>
         <li><p class="when"><span lang="cs">Roky 2–4</span><span lang="en">Years 2–4</span></p><h3><span lang="cs">Zkoušky dílů</span><span lang="en">Component tests</span></h3><p lang="cs">Předchladič, raketa pod trupem, kompozitová kyslíková nádrž, tepelný štít.</p><p lang="en">Precooler, rocket under the hull, composite oxygen tank, heat shield.</p></li>
         <li><p class="when"><span lang="cs">Roky 4–8</span><span lang="en">Years 4–8</span></p><h3><span lang="cs">Zmenšený demonstrátor</span><span lang="en">Scaled demonstrator</span></h3><p lang="cs">Menší loď bez posádky, která letí vysoko a rychle a přistane zpátky na své rampě.</p><p lang="en">A smaller uncrewed ship that flies high and fast and lands back on its pad.</p></li>
         <li><p class="when"><span lang="cs">Roky 8–12</span><span lang="en">Years 8–12</span></p><h3>Sen</h3><p lang="cs">Celá loď, nejdřív bez posádky, potom se šesti lidmi.</p><p lang="en">The full ship, first uncrewed, then with a crew of six.</p></li>
       </ol>
-      <div class="cost">
-        <p class="eyebrow"><span lang="cs">Náš hrubý odhad do prvního letu s posádkou</span><span lang="en">Our rough estimate to the first crewed flight</span></p>
+      <div class="cost rv">
+        <p class="kicker"><span lang="cs">Náš hrubý odhad do prvního letu s posádkou</span><span lang="en">Our rough estimate to the first crewed flight</span></p>
         <p class="num"><span lang="cs">11–12 let · 8–16 mld. USD</span><span lang="en">11–12 years · USD 8–16 billion</span></p>
         <p class="small" lang="cs">Je to náš vlastní odhad, ne nabídka. První dva kroky stojí jen malý zlomek a včas ukážou, jestli má smysl pokračovat.</p>
         <p class="small" lang="en">This is our own estimate, not a quote. The first two steps cost a small fraction of it and show early whether the rest is worth doing.</p>
@@ -514,52 +582,58 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding-block
     </div>
   </section>
 
-  <!-- 13 · film -->
-  <section class="band alt film" id="film">
+  <!-- 10 · film -->
+  <section class="sec ink" id="film" data-name-cs="Film" data-name-en="Film">
     <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Film</p>
-        <h2><span lang="cs">Sen v pohybu</span><span lang="en">Sen in motion</span></h2>
+      <div class="sec-head rv">
+        <p class="kicker">Film</p>
+        <h2 class="big"><span class="l" lang="cs">Sen</span><span class="l l2" lang="cs">v pohybu</span><span class="l" lang="en">Sen</span><span class="l l2" lang="en">in motion</span></h2>
       </div>
-      <div class="reel">
+      <figure class="film-main rv">
+        <video id="film-video" controls playsinline preload="metadata" poster="img/film-rampa.jpg" aria-label="Film Vzlet: zážeh, vzlet v prachu a let lodi Sen"><source src="video/vzlet-film.mp4" type="video/mp4"></video>
+      </figure>
+      <div class="film-meta rv">
+        <h3><span lang="cs">Vzlet · 30 s</span><span lang="en">Liftoff · 30 s</span></h3>
+        <p lang="cs">Pára z nádrží, zážeh osmi raket pod trupem, kolmý vzlet v oblaku prachu a let na motorech Dech. Vyrenderováno v Blenderu z našeho modelu, prach je fyzikální simulace. Hudba: Antonín Dvořák, Symfonie č. 9, 4. věta, nahrávka Musopen (volné dílo). Loď zatím existuje jen v simulaci.</p>
+        <p lang="en">Vapour from the tanks, ignition of the eight rockets under the hull, a vertical liftoff in a cloud of dust and flight on the Dech engines. Rendered in Blender from our model; the dust is a physics simulation. Music: Antonín Dvořák, Symphony No. 9, 4th movement, recording by Musopen (public domain). The ship exists only in simulation so far.</p>
+        <button class="btn" type="button" id="film-play"><svg viewBox="0 0 12 12" aria-hidden="true"><polygon points="2,1 11,6 2,11"/></svg><span lang="cs">Přehrát se zvukem</span><span lang="en">Play with sound</span></button>
+      </div>
+      <div class="reel rv">
         <figure>
           <video lang="cs" controls playsinline preload="none" poster="img/reel-cs.jpg" aria-label="Loď Sen: třicetisekundový film na výšku"><source src="video/monolyth-reel-cs.mp4" type="video/mp4"></video>
           <video lang="en" controls playsinline preload="none" poster="img/reel-en.jpg" aria-label="Sen: a thirty-second vertical film"><source src="video/monolyth-reel-en.mp4" type="video/mp4"></video>
         </figure>
-        <div class="reel-copy">
-          <h3><span lang="cs">30 sekund</span><span lang="en">30 seconds</span></h3>
+        <div class="body">
+          <h3><span lang="cs">Celá mise na výšku</span><span lang="en">The whole mission, vertical</span></h3>
           <p class="lede" lang="cs">Zážeh, kolmý vzlet, noční let nad oblaky, oběžná dráha a přistání. Celá mise lodi Sen za půl minuty.</p>
           <p class="lede" lang="en">Ignition, vertical liftoff, a night flight above the clouds, orbit and landing. The whole Sen mission in half a minute.</p>
-          <p class="small"><span lang="cs">Se zvukem, na výšku. Vyrenderováno v Blenderu z našeho modelu, zvuk je vyrobený výpočtem. Loď zatím existuje jen v simulaci.</span><span lang="en">With sound, vertical. Rendered in Blender from our model; the sound is synthesised. The ship exists only in simulation so far.</span></p>
+          <p class="small"><span lang="cs">Se zvukem, na výšku. Vyrenderováno v Blenderu z našeho modelu, zvuk je vyrobený výpočtem.</span><span lang="en">With sound, vertical. Rendered in Blender from our model; the sound is synthesised.</span></p>
         </div>
       </div>
-      <figure class="trailer">
-        <h3>Trailer</h3>
-        <video id="film-video" controls playsinline preload="metadata" poster="img/01-sen-17-zapad-slunce.jpg"><source src="video/monolyth-trailer.mp4" type="video/mp4"></video>
-        <figcaption class="small"><span lang="cs">50 s se zvukem. Sestříháno v Blenderu z animací našeho modelu. Loď zatím existuje jen v simulaci.</span><span lang="en">50 s with sound. Edited in Blender from animations of our model. The ship exists only in simulation so far.</span></figcaption>
-      </figure>
     </div>
   </section>
 
-  <!-- 14 · looking for + contact -->
-  <section class="band" id="kontakt">
+  <!-- 11 · kontakt -->
+  <section class="sec paper" id="kontakt" data-name-cs="Kontakt" data-name-en="Contact">
     <div class="wrap">
-      <div class="head">
-        <p class="eyebrow"><span lang="cs">Proč Evropa</span><span lang="en">Why Europe</span></p>
-        <h2><span lang="cs">Co hledáme</span><span lang="en">What we are looking for</span></h2>
-        <p class="lede" lang="cs">Evropa umí výborné motory, materiály a tepelné štíty, ale nemá vlastní loď, která by vozila lidi na oběžnou dráhu a zpět. Sen je návrh takové lodi, vzniklý v Česku.</p>
-        <p class="lede" lang="en">Europe builds excellent engines, materials and heat shields, but it has no ship of its own that takes people to orbit and back. Sen is a proposal for one, designed in Czechia.</p>
+      <div class="sec-head rv">
+        <p class="kicker"><span lang="cs">Proč Evropa</span><span lang="en">Why Europe</span></p>
+        <div class="body">
+          <h2 class="big"><span class="l" lang="cs">Co</span><span class="l l2" lang="cs">hledáme</span><span class="l" lang="en">Looking</span><span class="l l2" lang="en">for partners</span></h2>
+          <p class="lede" lang="cs">Evropa umí výborné motory, materiály a tepelné štíty, ale nemá vlastní loď, která by vozila lidi na oběžnou dráhu a zpět. Sen je návrh takové lodi, vzniklý v Česku.</p>
+          <p class="lede" lang="en">Europe builds excellent engines, materials and heat shields, but it has no ship of its own that takes people to orbit and back. Sen is a proposal for one, designed in Czechia.</p>
+        </div>
       </div>
-      <div class="ask">
-        <div class="item"><h3><span lang="cs">Mentory</span><span lang="en">Mentors</span></h3><p lang="cs">Inženýry, kteří stavěli motory, tepelné štíty nebo přistávací systémy a řeknou nám, kde se náš model plete.</p><p lang="en">Engineers who have built engines, heat shields or landing systems and can tell us where our model is wrong.</p></div>
-        <div class="item"><h3><span lang="cs">Univerzitního partnera</span><span lang="en">A university partner</span></h3><p lang="cs">Laboratoř, která nezávisle prověří naši simulaci a pomůže vyzkoušet první díly.</p><p lang="en">A lab that checks our simulation independently and helps us test the first components.</p></div>
-        <div class="item"><h3><span lang="cs">Místo pro let</span><span lang="en">A place to fly</span></h3><p lang="cs">Letiště nebo zkušební prostor, kde malý model vzlétne na raketách a poletí na křídlech.</p><p lang="en">An airfield or test range where a small model can lift off on rockets and fly on its wings.</p></div>
-        <div class="item"><h3><span lang="cs">Peníze na první krok</span><span lang="en">Funding for step one</span></h3><p lang="cs">Evropské programy pro vesmírné začínající firmy, například inkubátory ESA a výzkumné granty EU.</p><p lang="en">European programmes for space start-ups, such as ESA’s business incubation centres and EU research grants.</p></div>
+      <div class="cards c4 ask rv">
+        <div class="card"><p class="no">01</p><h3><span lang="cs">Mentory</span><span lang="en">Mentors</span></h3><p lang="cs">Inženýry, kteří stavěli motory, tepelné štíty nebo přistávací systémy a řeknou nám, kde se náš model plete.</p><p lang="en">Engineers who have built engines, heat shields or landing systems and can tell us where our model is wrong.</p></div>
+        <div class="card"><p class="no">02</p><h3><span lang="cs">Univerzitního partnera</span><span lang="en">A university partner</span></h3><p lang="cs">Laboratoř, která nezávisle prověří naši simulaci a pomůže vyzkoušet první díly.</p><p lang="en">A lab that checks our simulation independently and helps us test the first components.</p></div>
+        <div class="card"><p class="no">03</p><h3><span lang="cs">Místo pro let</span><span lang="en">A place to fly</span></h3><p lang="cs">Letiště nebo zkušební prostor, kde malý model vzlétne na raketách a poletí na křídlech.</p><p lang="en">An airfield or test range where a small model can lift off on rockets and fly on its wings.</p></div>
+        <div class="card"><p class="no">04</p><h3><span lang="cs">Peníze na první krok</span><span lang="en">Funding for step one</span></h3><p lang="cs">Evropské programy pro vesmírné začínající firmy, například inkubátory ESA a výzkumné granty EU.</p><p lang="en">European programmes for space start-ups, such as ESA’s business incubation centres and EU research grants.</p></div>
       </div>
-      <div class="contact">
-        <div>
-          <p class="eyebrow"><span lang="cs">Kontakt</span><span lang="en">Contact</span></p>
-          <p class="mail" id="mail"><a href="https://www.linkedin.com/in/jan-hajduk-11a502448/" style="color:inherit">LinkedIn: Jan Hajduk</a></p>
+      <div class="contact rv">
+        <div class="body">
+          <p class="kicker"><span lang="cs">Kontakt</span><span lang="en">Contact</span></p>
+          <p class="mail"><a href="https://www.linkedin.com/in/jan-hajduk-11a502448/">LinkedIn: Jan Hajduk</a></p>
           <p class="small" lang="cs">Dnes nemáme partnerství s žádnou agenturou. Žádáme o radu a první rozhovor, ne o zakázku.</p>
           <p class="small" lang="en">We have no partnership with any agency today. We are asking for advice and a first conversation, not for a contract.</p>
         </div>
@@ -569,13 +643,24 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding-block
   </section>
 </main>
 
-<footer>
+<footer class="paper">
   <div class="wrap foot">
     <p>Monolyth © 2026</p>
     <p lang="cs">Koncepční studie. Všechna čísla pocházejí z naší vlastní simulace. Nejsme spojeni s NASA, ESA ani Evropskou unií.</p>
     <p lang="en">Concept study. All figures come from our own simulation. We are not affiliated with NASA, ESA or the European Union.</p>
   </div>
 </footer>
+
+<!-- plovoucí lišta sekcí -->
+<nav class="dock" id="dock" aria-label="Navigace po stránce">
+  <div class="dock-list" id="dock-list" hidden></div>
+  <div class="dock-bar">
+    <a href="#start" aria-label="Monolyth, nahoru"><svg viewBox="0 0 512 512" aria-hidden="true"><polygon points="126,372 126,160 178,160 256,262 334,160 386,160 386,372 334,372 334,252 256,354 178,252 178,372" fill="#ffffff"/><polygon points="256,90 287,214 256,197 225,214" fill="#ffffff"/></svg></a>
+    <button class="dock-cur" id="dock-cur" type="button" aria-expanded="false" aria-controls="dock-list"><b id="dock-no">01</b><span id="dock-name">Úvod</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 8l4-4 4 4"/></svg></button>
+    <button class="dock-step" id="dock-prev" type="button" aria-label="Předchozí sekce"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 8l4-4 4 4"/></svg></button>
+    <button class="dock-step" id="dock-next" type="button" aria-label="Další sekce"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+  </div>
+</nav>
 
 <script>
 (function () {
@@ -584,44 +669,82 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding-block
   var lang = store.get('monolyth-lang');
   if (lang !== 'cs' && lang !== 'en') { var nl = (navigator.language || 'cs').toLowerCase(); lang = (nl.indexOf('cs') === 0 || nl.indexOf('sk') === 0) ? 'cs' : 'en'; }
   var units = store.get('monolyth-units') === 'us' ? 'us' : 'si';
+  var secs = Array.prototype.slice.call(document.querySelectorAll('[data-name-cs]'));
+  var cur = 0;
 
   function fmt(v, l) { return new Intl.NumberFormat(l === 'cs' ? 'cs-CZ' : 'en-US', { maximumFractionDigits: 2 }).format(v); }
   function renderSpecs() {
     document.querySelectorAll('.specs dd[data-si]').forEach(function (dd) {
-      var v = units === 'us' ? dd.dataset.us : dd.dataset.si;
-      var u = units === 'us' ? dd.dataset.usu : dd.dataset.siu;
-      dd.textContent = (dd.dataset.pre || '') + fmt(+v, lang) + (u ? ' ' + u : '');
+      var v = units === 'us' ? dd.dataset.us : dd.dataset.si, u = units === 'us' ? dd.dataset.usu : dd.dataset.siu;
+      dd.textContent = (dd.dataset.pre || '') + fmt(+v, lang) + (u ? ' ' + u : '');
     });
     document.querySelectorAll('.units button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.u === units)); });
   }
+  function nm(s) { return s.getAttribute(lang === 'en' ? 'data-name-en' : 'data-name-cs'); }
+  function two(i) { return (i < 9 ? '0' : '') + (i + 1); }
+  var list = document.getElementById('dock-list');
+  function buildList() {
+    list.innerHTML = '';
+    secs.forEach(function (s, i) {
+      var a = document.createElement('a'); a.href = '#' + s.id;
+      a.innerHTML = '<b>' + two(i) + '</b>'; var t = document.createElement('span'); t.textContent = nm(s); a.appendChild(t);
+      if (i === cur) a.setAttribute('aria-current', 'true');
+      a.addEventListener('click', function () { closeList(); });
+      list.appendChild(a);
+    });
+  }
+  function showCur() {
+    document.getElementById('dock-no').textContent = two(cur) + ' / ' + two(secs.length - 1);
+    document.getElementById('dock-name').textContent = nm(secs[cur]);
+    list.querySelectorAll('a').forEach(function (a, i) { if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  }
   function setLang(l) {
     lang = l; root.dataset.lang = l; root.lang = l;
-    document.querySelectorAll('video[lang]').forEach(function (v) { if (v.getAttribute('lang') !== l) { try { v.pause(); } catch (e) {} } });   // the hidden twin must not keep playing
+    document.querySelectorAll('video[lang]').forEach(function (v) { if (v.getAttribute('lang') !== l) { try { v.pause(); } catch (e) {} } });
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.l === l)); });
-    renderSpecs();
+    renderSpecs(); buildList(); showCur();
   }
   document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.l); store.set('monolyth-lang', b.dataset.l); }); });
   document.querySelectorAll('.units button').forEach(function (b) { b.addEventListener('click', function () { units = b.dataset.u; store.set('monolyth-units', units); renderSpecs(); }); });
   setLang(lang);
 
-  // header turns solid once the hero has scrolled away
-  var bar = document.getElementById('top-bar');
-  function onScroll() { bar.classList.toggle('solid', window.scrollY > 60); }
-  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-  // phone menu
-  var btn = document.getElementById('menu-btn'), menu = document.getElementById('menu');
-  btn.addEventListener('click', function () { var open = menu.hidden; menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); });
-  menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); }); });
-
-  // footage: respect reduced motion, start the lower clips only when they come into view
-  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var hero = document.querySelector('#start video');
-  if (still) { hero.removeAttribute('autoplay'); try { hero.pause(); } catch (e) {} }
-  var lazy = document.querySelectorAll('.lazy-video');
-  if (!still && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { v.play().catch(function () {}); } else { v.pause(); } }); }, { threshold: 0.25 });
-    lazy.forEach(function (v) { io.observe(v); });
+  // horní lišta ztmavne, plovoucí lišta se ukáže po úvodu
+  var bar = document.getElementById('top-bar'), dock = document.getElementById('dock');
+  function onScroll() {
+    var y = window.scrollY, h = window.innerHeight;
+    bar.classList.toggle('solid', y > 60);
+    dock.classList.toggle('on', y > h * 0.6);
+    var mid = y + h * 0.4, k = 0;
+    secs.forEach(function (s, i) { if (s.offsetTop <= mid) k = i; });
+    if (k !== cur) { cur = k; showCur(); }
   }
+  window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll); onScroll();
+
+  var curBtn = document.getElementById('dock-cur');
+  function closeList() { list.hidden = true; curBtn.setAttribute('aria-expanded', 'false'); }
+  curBtn.addEventListener('click', function () { var o = list.hidden; list.hidden = !o; curBtn.setAttribute('aria-expanded', String(o)); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeList(); });
+  document.addEventListener('click', function (e) { if (!dock.contains(e.target)) closeList(); });
+  function go(i) { i = Math.max(0, Math.min(secs.length - 1, i)); secs[i].scrollIntoView({ behavior: 'smooth' }); }
+  document.getElementById('dock-prev').addEventListener('click', function () { go(cur - 1); });
+  document.getElementById('dock-next').addEventListener('click', function () { go(cur + 1); });
+
+  // film: tlačítko pustí film se zvukem
+  var fv = document.getElementById('film-video');
+  document.getElementById('film-play').addEventListener('click', function () { fv.muted = false; fv.play().catch(function () {}); fv.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+
+  // pohyb: šetrné k nastavení „omezit pohyb“, spodní smyčky jen když jsou vidět
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hero = document.querySelector('.hero video');
+  if (still) { hero.removeAttribute('autoplay'); try { hero.pause(); } catch (e) {} }
+  var rv = document.querySelectorAll('.rv');
+  if (!still && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.12 });
+    rv.forEach(function (el) { io.observe(el); });
+    var vo = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) v.play().catch(function () {}); else v.pause(); }); }, { threshold: 0.25 });
+    document.querySelectorAll('.lazy-video').forEach(function (v) { vo.observe(v); });
+  } else { rv.forEach(function (el) { el.classList.add('in'); }); }
 })();
 </script>
+</body>
+</html>
